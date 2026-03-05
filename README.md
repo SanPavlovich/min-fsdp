@@ -2,8 +2,22 @@
 
 Минималистичная реализация Fully Sharded Data Parallel (FSDP) на чистом PyTorch.
 
+## 📂 структура проекта:
+```text
+min-fsdp/
+├── src/               # исходный код
+│   ├── fsdp.py       # реализация fsdp
+│   ├── train.py      # применение fsdp и цикл обучения 
+│   └── run.sh         # скрипт с запуском обучения
+├── snapshots/         # снэпшоты памяти во время обучения
+├── traces/            # трейсы во время обучения
+├── .gitignore         # Файлы, игнорируемые Git
+├── README.md          # Описание проекта
+├── uv.lock            # Зависимости
+└── pyproject.toml     # Зависимости
+```
 
-# возможности:
+## ✅ возможности:
 
 - Щардирование параметров модели с использованием DTensor и правильным распределением по устройствам
 - Соответсвие эталонной реализации FSDP2 по значениям функций потерь и норм градиентов
@@ -17,7 +31,18 @@
     - реализация метода _prefetch_unshard
 
 
-# запуск обучения:
+# 🚀 запуск обучения:
+
+скачиваем файлы токенайзера и датасет:
+
+```bash
+mkdir -p c4_test && curl https://raw.githubusercontent.com/pytorch/torchtitan/refs/heads/main/tests/assets/c4_test/data.json --output c4_test/data.json
+mkdir -p tokenizer \
+  && curl https://raw.githubusercontent.com/pytorch/torchtitan/refs/heads/main/tests/assets/tokenizer/tokenizer.json --output tokenizer/tokenizer.json \
+  && curl https://raw.githubusercontent.com/pytorch/torchtitan/refs/heads/main/tests/assets/tokenizer/tokenizer_config.json --output tokenizer/tokenizer_config.json
+```
+
+запускаем обучение:
 
 ```bash
 #!/usr/bin/env bash
@@ -37,7 +62,7 @@ OMP_NUM_THREADS="1" CUDA_VISIBLE_DEVICES="0,1" \
         --reduce-dtype bfloat16
 ```
 
-# трейсинг min-fsdp:
+# 🔍 трейсинг min-fsdp:
 
 
 ## implicit forward prefetching:
@@ -57,7 +82,7 @@ OMP_NUM_THREADS="1" CUDA_VISIBLE_DEVICES="0,1" \
 ![alt text](./images/explicit_backward_prefetching.png)
 
 
-# loss
+# 🤔 loss
 
 ## minfsdp:
 
